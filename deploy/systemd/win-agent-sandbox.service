@@ -1,0 +1,43 @@
+[Unit]
+Description=Windows application sandbox for AI agents (MCP over stdio)
+After=network.target
+Documentation=https://github.com/AfzalAshraf/rust-winlinux
+
+[Service]
+Type=simple
+User=winagent
+Group=winagent
+
+Environment=WIN_AGENT_WINE_BASE=/opt/wine-base
+Environment=WIN_AGENT_SESSION_ROOT=/var/lib/win-agent-sandbox/sessions
+Environment=WIN_AGENT_MAX_SESSIONS=8
+Environment=WIN_AGENT_SESSION_TTL_SECS=900
+Environment=WIN_AGENT_LOG_LEVEL=info
+Environment=RUST_LOG=info
+
+ExecStart=/usr/local/bin/win-agent-sandbox --stdio
+Restart=on-failure
+RestartSec=2
+TimeoutStopSec=15
+
+# Resource limits
+MemoryMax=4G
+CPUQuota=200%
+LimitNOFILE=65536
+
+# Sandboxing
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+ReadWritePaths=/var/lib/win-agent-sandbox /tmp
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+RestrictNamespaces=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=no
+
+[Install]
+WantedBy=multi-user.target

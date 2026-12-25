@@ -1,0 +1,9 @@
+/target
+**/*.rs.bk
+*.log
+*.swp
+.DS_Store
+
+# Runtime session state (never commit)
+/tmp/
+wine-base/

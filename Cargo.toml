@@ -1,0 +1,58 @@
+[package]
+name = "win-agent-sandbox"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+license = "MIT OR Apache-2.0"
+description = "Headless Rust daemon that runs Windows applications in isolated X11/Wine sandboxes and exposes them to AI agents over MCP."
+authors = ["Afzal Ashraf"]
+repository = "https://github.com/AfzalAshraf/rust-winlinux"
+keywords = ["wine", "xvfb", "mcp", "sandbox", "ai-agent"]
+readme = "README.md"
+
+[lib]
+name = "win_agent_sandbox"
+path = "src/lib.rs"
+
+[[bin]]
+name = "win-agent-sandbox"
+path = "src/main.rs"
+
+[dependencies]
+# Async runtime
+tokio = { version = "1.44", features = ["full"] }
+tokio-stream = { version = "0.1", features = ["sync"] }
+
+# X11 / display
+x11rb = { version = "0.14", features = ["shm", "xtest", "allow-unsafe-code"] }
+libc = "0.2"
+
+# Imaging / hashing
+image = { version = "0.25", default-features = false, features = ["jpeg", "png"] }
+blake3 = "1.5"
+
+# MCP / HTTP transport
+axum = { version = "0.8", features = ["json", "tokio", "http1"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+
+# Process supervision / signals
+nix = { version = "0.29", features = ["signal", "process", "fs", "term"] }
+
+# Concurrency / ids / encoding
+dashmap = "6.1"
+uuid = { version = "1.11", features = ["v4", "serde"] }
+base64 = "0.22"
+
+# Errors / logging / config / cli
+thiserror = "2.0"
+anyhow = "1.0"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "json"] }
+toml = "0.8"
+clap = { version = "4.5", features = ["derive", "env"] }
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = "symbols"

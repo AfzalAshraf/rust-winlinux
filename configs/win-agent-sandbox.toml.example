@@ -1,0 +1,39 @@
+# win-agent-sandbox configuration.
+#
+# Copy to /etc/win-agent-sandbox.toml (or pass --config) and adjust.
+
+display_base = 100
+display_count = 100
+
+[resolution]
+width = 1280
+height = 720
+depth = 24
+
+wine_base = "/opt/wine-base"
+session_root = "/tmp/win-agent-sandbox/sessions"
+max_sessions = 8
+session_ttl_secs = 900
+reap_interval_secs = 30
+window_manager = "openbox"
+
+[settle]
+poll_interval_ms = 100
+stable_frames = 2
+timeout_ms = 2000
+
+[capture]
+format = "jpeg"
+jpeg_quality = 80
+default_scale = 1.0
+max_scale = 1.0
+
+[mcp]
+stdio = true
+http_bind = "0.0.0.0:8080"
+max_request_bytes = 8388608
+
+[log]
+level = "info"
+json = true
+ansi = false
