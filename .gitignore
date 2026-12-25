@@ -7,3 +7,6 @@
 # Runtime session state (never commit)
 /tmp/
 wine-base/
+tests/fixtures/hello-win/hello.exe
+__pycache__/
+tests/fixtures/hello-win/hello.pdb
